@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress | Track Order</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+
+    <style>
+        body{
+            background:#f8f9fa;
+            font-family:Arial,sans-serif;
+        }
+
+        .container-box{
+            max-width:850px;
+            margin:40px auto;
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        .status{
+            font-size:22px;
+            font-weight:bold;
+            color:#28a745;
+        }
+
+        .progress{
+            height:25px;
+            margin:20px 0;
+        }
+
+        .timeline{
+            margin-top:30px;
+        }
+
+        .step{
+            background:#fff;
+            border-left:6px solid #ffc107;
+            padding:15px;
+            margin-bottom:12px;
+            border-radius:8px;
+            transition:.4s;
+        }
+
+        .active{
+            background:#fff3cd;
+            font-weight:bold;
+            transform:scale(1.02);
+        }
+
+        #bike{
+            font-size:60px;
+            position:relative;
+            left:0;
+            margin-top:30px;
+            transition:left 8s linear;
+        }
+
+        .footer-msg{
+            margin-top:25px;
+            font-size:20px;
+            text-align:center;
+            color:#198754;
+            display:none;
+        }
+
+        .badge-status{
+            font-size:17px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="container-box">
+
+<h2 class="text-center text-warning">
+🍔 FoodExpress Order Tracking
+</h2>
+
+<hr>
+
+<h4 class="status">
+✅ Payment Successful
+</h4>
+
+<p>
+<strong>Delivery Address:</strong>
+<span id="address"></span>
+</p>
+
+<p>
+<strong>Estimated Delivery:</strong>
+<span id="eta"></span>
+</p>
+
+<h4>
+⏳ Time Remaining:
+<span id="timer"></span>
+</h4>
+
+<div class="progress">
+
+<div
+class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+id="progressBar"
+style="width:0%">
+0%
+</div>
+
+</div>
+
+<div class="timeline">
+
+<div class="step active" id="step1">
+✅ Order Confirmed
+</div>
+
+<div class="step" id="step2">
+👨‍🍳 Preparing Food
+</div>
+
+<div class="step" id="step3">
+🍳 Cooking
+</div>
+
+<div class="step" id="step4">
+📦 Packed
+</div>
+
+<div class="step" id="step5">
+🛵 Picked Up
+</div>
+
+<div class="step" id="step6">
+🚚 On The Way
+</div>
+
+<div class="step" id="step7">
+🏠 Delivered
+</div>
+
+</div>
+
+<div class="text-center">
+
+<div id="bike">
+🛵
+</div>
+
+</div>
+
+<div class="footer-msg" id="complete">
+
+🎉 Your delicious food has been delivered!
+
+<br><br>
+
+<a href="index.html" class="btn btn-warning">
+Back to Home
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// Address from checkout page
+
+let address =
+localStorage.getItem("deliveryAddress") || "Demo Address";
+
+document.getElementById("address").innerHTML = address;
+
+// Delivery Time
+
+let delivery =
+localStorage.getItem("deliveryTime") || "5";
+
+let minutes = parseInt(delivery);
+
+document.getElementById("eta").innerHTML =
+minutes + " Minutes";
+
+// Countdown
+
+let totalSeconds = minutes * 60;
+let remaining = totalSeconds;
+
+let timer = document.getElementById("timer");
+let progress = document.getElementById("progressBar");
+
+let steps=[
+"step1",
+"step2",
+"step3",
+"step4",
+"step5",
+"step6",
+"step7"
+];
+
+let currentStep=0;
+
+function activateStep(){
+
+if(currentStep>0){
+
+document
+.getElementById(steps[currentStep-1])
+.classList.remove("active");
+
+}
+
+if(currentStep<steps.length){
+
+document
+.getElementById(steps[currentStep])
+.classList.add("active");
+
+}
+
+currentStep++;
+
+}
+
+// Activate first
+
+activateStep();
+
+// Update every stage
+
+setInterval(function(){
+
+activateStep();
+
+},(totalSeconds*1000)/7);
+
+// Bike Animation
+
+let bike=document.getElementById("bike");
+
+setTimeout(function(){
+
+bike.style.left="75%";
+
+},1000);
+
+// Countdown
+
+let countdown=setInterval(function(){
+
+remaining--;
+
+let m=Math.floor(remaining/60);
+
+let s=remaining%60;
+
+timer.innerHTML=
+m+"m "+(s<10?"0"+s:s)+"s";
+
+let percent=((totalSeconds-remaining)/totalSeconds)*100;
+
+progress.style.width=percent+"%";
+
+progress.innerHTML=Math.floor(percent)+"%";
+
+if(remaining<=0){
+
+clearInterval(countdown);
+
+progress.style.width="100%";
+progress.innerHTML="100%";
+
+document.getElementById("step7")
+.classList.add("active");
+
+document.getElementById("complete")
+.style.display="block";
+
+localStorage.removeItem("cart");
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

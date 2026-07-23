@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/favicon.png" type="">
+
+  <title> calmandcode </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <!-- font awesome style -->
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .cart_link { position: relative; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+    th { border-bottom: 2px solid #ddd; padding: 10px; text-align: left; }
+    td { padding: 15px 10px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt=""></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html"><span>calmandcode</span></a>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto ">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home </a></li>
+              <li class="nav-item active"><a class="nav-link" href="products.html">Menu <span class="sr-only">(current)</span> </a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            </ul>
+            <div class="user_option">
+              <!-- STEP 6: Replace cart icon -->
+              <a class="cart_link position-relative" href="cart.html"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 456.029 456.029" style="fill:currentColor;">
+                  <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                  <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                  <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                </svg><span id="cart-count"style="
+
+position:absolute;
+
+top:-8px;
+
+right:-8px;
+
+background:red;
+
+width:20px;
+
+height:20px;
+
+border-radius:50%;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:12px;">
+
+0</span></a>
+              <a href="products.html">Order Online</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="food_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Your Order</h2>
+      </div>
+
+      <section class="cart container py-5">
+        <!-- STEP 1 & 2: Updated table structure -->
+        <table class="table"><thead><tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr></thead><tbody id="cartItems"></tbody></table>
+
+        <!-- STEP 3: Total container with updated ID -->
+        <div class="text-right"><h3>
+
+Total :<span id="grandTotal">$0</span></h3></div>
+
+        <!-- STEP 4: Checkout button -->
+        <div class="checkout-container" id="checkoutBtnWrapper" style="text-align: right; margin-top: 20px;">
+          <a href="checkout.html" class="btn btn-warning">
+
+Proceed To Checkout</a>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; <span id="displayYear"></span> All Rights Reserved By Free Html Templates</p>
+    </div>
+  </footer>
+
+<!-- STEP 5 & STEP 7: Cart script with empty cart check -->
+<script>let cart = JSON.parse(localStorage.getItem("cart")) || [];function saveCart(){localStorage.setItem("cart",JSON.stringify(cart));
+
+}function renderCart(){let table=document.getElementById("cartItems");if(!table)return;table.innerHTML="";
+
+if(cart.length===0){table.innerHTML=`
+
+<tr>
+
+<td colspan="3"
+
+class="text-center">
+
+Your cart is empty
+
+</td>
+
+</tr>
+
+`;document.getElementById("grandTotal").innerHTML="$0";return;
+
+}
+
+let total=0;cart.forEach((item,index)=>{let subtotal=item.price*item.quantity;total+=subtotal;table.innerHTML+=`
+
+<tr>
+
+<td>
+
+<img src="${item.image}"
+
+width="70">
+
+<br>${item.name}
+
+<br>
+
+<button class="btn btn-link text-danger"
+
+onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+</td>
+
+<td>
+
+<button class="btn btn-warning"
+
+onclick="decrease(${index})">
+
+-
+
+</button>${item.quantity}
+
+<button class="btn btn-warning"
+
+onclick="increase(${index})">
+
++
+
+</button>
+
+</td>
+
+<td>
+
+$${subtotal}
+
+</td>
+
+</tr>
+
+`;
+
+});document.getElementById("grandTotal").innerHTML="$"+total;
+
+}function increase(index){cart[index].quantity++;saveCart();renderCart();updateBadge();
+
+}function decrease(index){cart[index].quantity--;if(cart[index].quantity<=0){cart.splice(index,1);
+
+}saveCart();renderCart();updateBadge();
+
+}function removeItem(index){cart.splice(index,1);saveCart();renderCart();updateBadge();
+
+}function updateBadge(){let badge=document.getElementById("cart-count");if(!badge)return;let total=0;cart.forEach(item=>{total+=item.quantity;
+
+});badge.innerHTML=total;
+
+}document.addEventListener("DOMContentLoaded",()=>{renderCart();updateBadge();
+
+});</script>
+</body>
+</html>

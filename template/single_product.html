@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title> calmandcode </title>
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt=""></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html"><span>calmandcode</span></a>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item active"><a class="nav-link" href="products.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="food_section layout_padding">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center">
+          <img id="tgtImg" src="" style="max-width: 80%; object-fit: contain;">
+        </div>
+        <div class="col-md-6">
+          <h2 id="tgtName" style="font-weight: bold; margin-bottom: 15px;">Product</h2>
+          <p id="tgtDesc">Description</p>
+          <h4 id="tgtPrice" style="color: #ffbe33; font-weight: bold; margin: 20px 0;">$0.00</h4>
+          <button class="btn" onclick="addSingleProductToCart()" style="background: #ffbe33; color: white; border-radius: 30px; font-weight: bold; padding: 10px 35px;">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let activeItem = null;
+    window.onload = function() {
+      activeItem = JSON.parse(localStorage.getItem("targetProduct"));
+      if (!activeItem) {
+        window.location.href = "products.html";
+        return;
+      }
+      document.getElementById("tgtName").innerText = activeItem.name;
+      document.getElementById("tgtDesc").innerText = activeItem.desc;
+      document.getElementById("tgtImg").src = activeItem.image;
+      document.getElementById("tgtPrice").innerText = "$" + activeItem.price.toFixed(2);
+    }
+
+    function addSingleProductToCart() {
+      if (!activeItem) return;
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let existingItem = cart.find(item => item.name === activeItem.name);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name: activeItem.name, price: activeItem.price, image: activeItem.image, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(activeItem.name + " added to cart!");
+    }
+  </script>
+</body>
+</html>

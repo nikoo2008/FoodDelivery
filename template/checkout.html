@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title> calmandcode </title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt=""></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html"><span>calmandcode</span></a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="food_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Checkout</h2>
+      </div>
+
+      <section class="my-2 py-3 checkout">
+        <div class="mx-auto container">
+          <div class="form-group checkout-btn-container text-center">
+            <p style="font-weight: bold; font-size: 18px;">Total amount: <span id="checkoutFinalAmountText" style="color: #ffbe33;">$0.00</span></p>
+            
+            <!-- STEP 1: Proceed To Payment Button -->
+            <button class="btn btn-warning btn-lg btn-block" data-toggle="modal" data-target="#paymentModal">
+              Proceed To Payment
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- jQuery & Bootstrap JS for Modals -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+
+  <!-- STEP 2: Payment Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4>Choose Payment Method</h4>
+          <button class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h5>Select Payment</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="upi" checked>
+                <label>UPI QR</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="paypal">
+                <label>PayPal</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="card">
+                <label>Credit / Debit Card</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="cod">
+                <label>Cash On Delivery</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div id="paymentContent"></div>
+            </div>
+          </div>
+          <hr>
+          <!-- STEP 4: Confirm Payment Button Action -->
+          <button class="btn btn-success btn-block" onclick="confirmPayment()">
+            Confirm Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5: Delivery Details / Location Modal -->
+  <div class="modal fade" id="locationModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4>Delivery Details</h4>
+        </div>
+        <div class="modal-body">
+          <input class="form-control mb-3" id="address" placeholder="Enter Delivery Address">
+          <select id="deliveryTime" class="form-control">
+            <option>5 Minutes</option>
+            <option>10 Minutes</option>
+          </select>
+          <br>
+          <button class="btn btn-warning btn-block" onclick="placeOrder()">
+            Place Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) {
+        window.location.href = "products.html";
+        return;
+      }
+      
+      let sumAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      document.getElementById("checkoutFinalAmountText").innerText = "$" + sumAmount.toFixed(2);
+    };
+
+    // STEP 3: Payment option toggle handling
+    let paymentContent = document.getElementById("paymentContent");
+    document.querySelectorAll("input[name='payment']").forEach(r => {
+      r.addEventListener("change", loadPayment);
+    });
+
+    function loadPayment() {
+      let method = document.querySelector("input[name='payment']:checked").value;
+      if(method==="upi"){paymentContent.innerHTML=`
+
+<div class="text-center">
+
+<h4>📱 Scan QR</h4>
+
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=foodexpress@upi&pn=FoodExpress&am=299&cu=INR"
+class="img-fluid rounded shadow">
+
+<p class="mt-3"><b>UPI ID</b></p>
+
+<h5>foodexpress@upi</h5>
+
+<small class="text-muted">
+
+Demo Payment
+
+</small>
+
+</div>
+
+`;
+
+}
+      if(method==="paypal"){paymentContent.innerHTML=`
+
+<div class="text-center">
+
+<h4>🅿️ PayPal</h4>
+
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://paypal.me/FoodExpressDemo"
+class="img-fluid rounded shadow">
+
+<p class="mt-3">
+
+paypal.me/FoodExpressDemo
+
+</p>
+
+<button class="btn btn-primary">
+
+Continue with PayPal
+
+</button>
+
+</div>
+
+`;
+
+}
+      if (method === "card") {
+        paymentContent.innerHTML = `
+          <input class="form-control mb-2" placeholder="Card Number">
+          <input class="form-control mb-2" placeholder="MM/YY">
+          <input class="form-control" placeholder="CVV">
+        `;
+      }
+      if (method === "cod") {
+        paymentContent.innerHTML = `
+          <h5>Cash On Delivery</h5>
+          <p>Pay when your food arrives.</p>
+        `;
+      }
+    }
+    setTimeout(loadPayment, 300);
+
+    // STEP 4: Transition from payment modal to location modal
+    function confirmPayment() {
+      $('#paymentModal').modal('hide');
+      $('#locationModal').modal('show');
+    }
+
+    // STEP 6: Save address and time, clear cart, redirect to tracking.html
+    function placeOrder() {
+      let address = document.getElementById("address").value;
+      if (address === "") {
+        alert("Please enter address");
+        return;
+      }
+      localStorage.setItem("deliveryAddress", address);
+      localStorage.setItem("deliveryTime", document.getElementById("deliveryTime").value);
+      localStorage.removeItem("cart");
+      window.location = "tracking.html";
+    }
+  </script>
+</body>
+
+</html>
